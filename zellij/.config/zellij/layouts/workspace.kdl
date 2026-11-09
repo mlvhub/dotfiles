@@ -19,20 +19,58 @@ layout {
         children
     }
 
-    tab name="ACARPG" focus=true split_direction="vertical" {
+    /*
+    tab name="Olympus" focus=true split_direction="vertical" {
         pane split_direction="horizontal" {
-            pane name="CC" cwd="/home/valdev/personal/galviagames/Acarpg" {
+            pane name="CC" cwd="/home/valdev/personal/galviagames/rpgtd" {
                 command "fish"
+                args "-i" "-C" "distrobox enter rpgtd"
             }
-            pane name="SHELL" cwd="/home/valdev/personal/galviagames/Acarpg" {
+            pane name="SHELL" cwd="/home/valdev/personal/galviagames/rpgtd" {
                 command "fish"
+                args "-i" "-C" "distrobox enter rpgtd"
             }
         }
-        pane name="EDITOR" cwd="/home/valdev/personal/galviagames/Acarpg" {
+        pane name="EDITOR" cwd="/home/valdev/personal/galviagames/rpgtd" {
+            command "fish"
+            args "-i" "-C" "distrobox enter rpgtd"
+        }
+    }
+
+    tab name="Lantern" split_direction="vertical" {
+        pane split_direction="horizontal" {
+            pane name="CC" cwd="/home/valdev/personal/galviagames/lanterntd" {
+                command "fish"
+                args "-i" "-C" "distrobox enter rpgtd"
+            }
+            pane name="SHELL" cwd="/home/valdev/personal/galviagames/lanterntd" {
+                command "fish"
+                args "-i" "-C" "distrobox enter rpgtd"
+            }
+        }
+        pane name="EDITOR" cwd="/home/valdev/personal/galviagames/lanterntd" {
+            command "fish"
+            args "-i" "-C" "distrobox enter rpgtd"
+        }
+    }
+
+    tab name="Femuria" split_direction="vertical" {
+        pane split_direction="horizontal" {
+            pane name="CC" cwd="/home/valdev/personal/galviagames/femuria" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+            pane name="SHELL" cwd="/home/valdev/personal/galviagames/femuria" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+        }
+        pane name="EDITOR" cwd="/home/valdev/personal/galviagames/femuria" {
             command "fish"
             args "-i" "-C" "distrobox enter dev"
         }
     }
+    */
 
     tab name="CronTradingSystems" split_direction="vertical" {
         pane split_direction="horizontal" {
@@ -85,23 +123,40 @@ layout {
         }
     }
 
-    tab name="Grokkr" split_direction="vertical" {
+    tab name="Rihla" split_direction="vertical" {
         pane split_direction="horizontal" {
-            pane name="CC" cwd="/home/valdev/personal/puravida-software/grokkr" {
+            pane name="CC" cwd="/home/valdev/personal/shipofthedesert/rihla" {
                 command "fish"
                 args "-i" "-C" "distrobox enter dev"
             }
-            pane name="SHELL" cwd="/home/valdev/personal/puravida-software/grokkr" {
+            pane name="SHELL" cwd="/home/valdev/personal/shipofthedesert/rihla" {
                 command "fish"
                 args "-i" "-C" "distrobox enter dev"
             }
         }
-        pane name="EDITOR" cwd="/home/valdev/personal/puravida-software/grokkr" {
+        pane name="EDITOR" cwd="/home/valdev/personal/shipofthedesert/rihla" {
             command "fish"
             args "-i" "-C" "distrobox enter dev"
         }
     }
 
+    tab name="Nopal" split_direction="vertical" {
+        pane split_direction="horizontal" {
+            pane name="CC" cwd="/home/valdev/personal/shipofthedesert/nopal" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+            pane name="SHELL" cwd="/home/valdev/personal/shipofthedesert/nopal" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+        }
+        pane name="EDITOR" cwd="/home/valdev/personal/shipofthedesert/nopal" {
+            command "fish"
+            args "-i" "-C" "distrobox enter dev"
+        }
+    }
+    /*
     tab name="NautilusLearning" split_direction="vertical" {
         pane split_direction="horizontal" {
             pane name="CC" cwd="/home/valdev/personal/quant-projects/quant-learning/nautilus-trader-exercises" {
@@ -118,6 +173,7 @@ layout {
             args "-i" "-C" "distrobox enter dev"
         }
     }
+    */
 
     tab name="SXM" split_direction="vertical" {
         pane split_direction="horizontal" {

@@ -9,7 +9,7 @@ vim.g.maplocalleader = ","
 
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
-vim.g.loaded_python3_provider = 0
+vim.g.python3_host_prog = vim.fn.expand("~/.local/share/nvim/venv/bin/python")
 vim.g.loaded_ruby_provider = 0
 
 -- -----------------------------------------------------------------------------
@@ -82,6 +82,7 @@ vim.opt.rtp:prepend(lazypath)
 -- =============================================================================
 require("lazy").setup({
 
+	{ import = "plugins" },
 	-- COLORSCHEME ---------------------------------------------------------------
 	{
 		"iammerrick/nova-vim",
@@ -100,6 +101,34 @@ require("lazy").setup({
 			-- inline code: readable yellow on a slightly darker block
 			hl(0, "RenderMarkdownCodeInline", { fg = "#DADA93", bg = "#2F3C44" })
 			hl(0, "RenderMarkdownCode", { bg = "#33404A" }) -- fenced blocks
+
+			-- fade a highlight group's foreground toward the background (alpha 0.5 = 50%)
+			local function blend(hex, bg, alpha)
+				local function c(h, i)
+					return tonumber(h:sub(i, i + 1), 16)
+				end
+				local function mix(a, b)
+					return math.floor(a * alpha + b * (1 - alpha) + 0.5)
+				end
+				return string.format(
+					"#%02x%02x%02x",
+					mix(c(hex, 2), c(bg, 2)),
+					mix(c(hex, 4), c(bg, 4)),
+					mix(c(hex, 6), c(bg, 6))
+				)
+			end
+			local function fade(group, alpha)
+				local cur = vim.api.nvim_get_hl(0, { name = group, link = false })
+				if cur.fg then
+					hl(
+						0,
+						group,
+						vim.tbl_extend("force", cur, { fg = blend(string.format("#%06x", cur.fg), "#3C4C55", alpha) })
+					)
+				end
+			end
+			fade("Whitespace", 0.5) -- tab / trailing-space markers
+			fade("NonText", 0.5) -- eol / wrap markers
 		end,
 	},
 
@@ -294,8 +323,8 @@ require("lazy").setup({
 			files = {
 				fd_opts = "--color=never --type f --hidden --follow --no-ignore "
 					.. "--exclude .git --exclude node_modules --exclude _build --exclude _opam "
-					.. "--exclude target --exclude .metals --exclude .bloop --exclude .bsp "
-					.. "--exclude dist --exclude build --exclude .cache --exclude .venv",
+					.. "--exclude target --exclude .metals --exclude .bloop --exclude .bsp --exclude __pycache__ "
+					.. "--exclude dist --exclude build --exclude .cache --exclude .venv --exclude .ipynb_checkpoints ",
 			},
 			winopts = { preview = { layout = "vertical", vertical = "down:45%" } }, -- narrow screens
 		},
@@ -328,8 +357,37 @@ require("lazy").setup({
 			},
 		},
 		opts = {
+			formatters = {
+				-- Normalise jupytext percent files: exactly one blank line before each
+				-- cell marker (none at the top), no trailing blank lines at EOF.
+				cell_spacing = {
+					format = function(_, ctx, lines, callback)
+						local code = ({ python = "# %%", ocaml = "(* %% *)" })[vim.bo[ctx.buf].filetype]
+						if not code then
+							return callback(nil, lines)
+						end
+						local out = {}
+						for _, line in ipairs(lines) do
+							if line:sub(1, #code) == code then
+								while #out > 0 and out[#out]:match("^%s*$") do
+									table.remove(out)
+								end
+								if #out > 0 then
+									table.insert(out, "")
+								end
+							end
+							table.insert(out, line)
+						end
+						while #out > 0 and out[#out]:match("^%s*$") do
+							table.remove(out)
+						end
+						callback(nil, out)
+					end,
+				},
+			},
 			formatters_by_ft = {
-				ocaml = { "ocamlformat" },
+				python = { "cell_spacing" },
+				ocaml = { "ocamlformat", "cell_spacing" },
 				javascript = { "prettier" },
 				typescript = { "prettier" },
 				typescriptreact = { "prettier" },
@@ -486,6 +544,7 @@ require("lazy").setup({
 				{ "<leader>m", group = "metals" },
 				{ "<leader>b", group = "buffer" },
 				{ "<leader>t", group = "toggle" },
+				{ "<leader>n", group = "notebook" },
 			},
 		},
 		keys = {
