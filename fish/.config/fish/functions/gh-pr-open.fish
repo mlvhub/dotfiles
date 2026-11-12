@@ -40,8 +40,26 @@ function gh-pr-open --description 'Push the current branch, open a PR with an em
         return 1
     end
     if contains -- $branch main master
-        echo "gh-pr-open: refusing to run on $branch" >&2
-        return 1
+        set -l base $branch
+        set branch (string replace -r '^[A-Za-z]+(\([^)]*\))?!?:\s*' '' -- $title | string lower | string replace -ar '[^a-z0-9]+' '-' | string trim -c -)
+        if test -z "$branch"
+            echo "gh-pr-open: cannot derive a branch name from '$title'" >&2
+            return 1
+        end
+        git fetch origin
+        or return $status
+        if not git show-ref --verify --quiet refs/remotes/origin/$base
+            echo "gh-pr-open: origin/$base does not exist" >&2
+            return 1
+        end
+        if git show-ref --verify --quiet refs/heads/$branch; or git show-ref --verify --quiet refs/remotes/origin/$branch
+            echo "gh-pr-open: branch $branch already exists" >&2
+            return 1
+        end
+        git switch -c $branch
+        or return $status
+        git branch -f $base origin/$base
+        or return $status
     end
     set -l root (git rev-parse --show-toplevel)
     or return $status
