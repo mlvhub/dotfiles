@@ -15,7 +15,38 @@
 
 layout {
     default_tab_template {
-        pane size=1 borderless=true { plugin location="zellij:compact-bar"; }
+        pane size=1 borderless=true {
+            plugin location="file:~/.config/zellij/plugins/zjstatus.wasm" {
+                format_left   "{mode} #[fg=#89b4fa,bold]{session}"
+                format_center "{tabs}"
+                format_right  ""
+                format_space  ""
+
+                border_enabled  "false"
+
+                mode_normal        "#[bg=#a6e3a1,fg=#1e1e2e,bold] NORMAL "
+                mode_locked        "#[bg=#6c7086,fg=#1e1e2e,bold] LOCKED "
+                mode_pane          "#[bg=#89b4fa,fg=#1e1e2e,bold] PANE "
+                mode_tab           "#[bg=#cba6f7,fg=#1e1e2e,bold] TAB "
+                mode_resize        "#[bg=#f9e2af,fg=#1e1e2e,bold] RESIZE "
+                mode_move          "#[bg=#fab387,fg=#1e1e2e,bold] MOVE "
+                mode_scroll        "#[bg=#94e2d5,fg=#1e1e2e,bold] SCROLL "
+                mode_search        "#[bg=#94e2d5,fg=#1e1e2e,bold] SEARCH "
+                mode_enter_search  "#[bg=#94e2d5,fg=#1e1e2e,bold] ENT-SEARCH "
+                mode_session       "#[bg=#f38ba8,fg=#1e1e2e,bold] SESSION "
+                mode_rename_tab    "#[bg=#cba6f7,fg=#1e1e2e,bold] RENAME TAB "
+                mode_rename_pane   "#[bg=#89b4fa,fg=#1e1e2e,bold] RENAME PANE "
+                mode_tmux          "#[bg=#f38ba8,fg=#1e1e2e,bold] TMUX "
+                mode_prompt        "#[bg=#f38ba8,fg=#1e1e2e,bold] PROMPT "
+
+                tab_normal              "#[fg=#6c7086] {name} "
+                tab_normal_fullscreen   "#[fg=#6c7086] {name} [] "
+                tab_normal_sync         "#[fg=#6c7086] {name} <> "
+                tab_active              "#[bg=#89b4fa,fg=#1e1e2e,bold] {name} "
+                tab_active_fullscreen   "#[bg=#89b4fa,fg=#1e1e2e,bold] {name} [] "
+                tab_active_sync         "#[bg=#89b4fa,fg=#1e1e2e,bold] {name} <> "
+            }
+        }
         children
     }
 
@@ -123,6 +154,23 @@ layout {
         }
     }
 
+    tab name="Bondi" split_direction="vertical" {
+        pane split_direction="horizontal" {
+            pane name="CC" cwd="/home/valdev/personal/puravida-software/bondi" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+            pane name="SHELL" cwd="/home/valdev/personal/puravida-software/bondi" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+        }
+        pane name="EDITOR" cwd="/home/valdev/personal/puravida-software/bondi" {
+            command "fish"
+            args "-i" "-C" "distrobox enter dev"
+        }
+    }
+
     tab name="Rihla" split_direction="vertical" {
         pane split_direction="horizontal" {
             pane name="CC" cwd="/home/valdev/personal/shipofthedesert/rihla" {
@@ -140,6 +188,7 @@ layout {
         }
     }
 
+    /*
     tab name="Nopal" split_direction="vertical" {
         pane split_direction="horizontal" {
             pane name="CC" cwd="/home/valdev/personal/shipofthedesert/nopal" {
@@ -156,6 +205,7 @@ layout {
             args "-i" "-C" "distrobox enter dev"
         }
     }
+    */
     /*
     tab name="NautilusLearning" split_direction="vertical" {
         pane split_direction="horizontal" {
