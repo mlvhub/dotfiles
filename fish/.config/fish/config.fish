@@ -48,3 +48,5 @@ __normalize_pwd_to_home
 if not set -q XDG_RUNTIME_DIR
     set -gx XDG_RUNTIME_DIR /run/user/(id -u)
 end
+fish_add_path /usr/local/go/bin
+fish_add_path /usr/local/go/bin

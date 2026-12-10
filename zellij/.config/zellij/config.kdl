@@ -28,8 +28,8 @@ keybinds {
         bind "Alt Down" { MoveFocus "Down"; }
         bind "Alt Left"  { MoveFocus "Left"; }
         bind "Alt Right" { MoveFocus "Right"; }
-        bind "Alt {" { GoToPreviousTab; }
-        bind "Alt }" { GoToNextTab; }
+        bind "Alt Shift Left"  { GoToPreviousTab; }
+        bind "Alt Shift Right" { GoToNextTab; }
     }
     normal {
         bind "Alt p" { SwitchToMode "Pane"; }

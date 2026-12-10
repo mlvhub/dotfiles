@@ -67,7 +67,9 @@ layout {
             args "-i" "-C" "distrobox enter rpgtd"
         }
     }
+    */
 
+    /*
     tab name="Lantern" split_direction="vertical" {
         pane split_direction="horizontal" {
             pane name="CC" cwd="/home/valdev/personal/galviagames/lanterntd" {
@@ -171,6 +173,40 @@ layout {
         }
     }
 
+    tab name="LMSF-KK" split_direction="vertical" {
+        pane split_direction="horizontal" {
+            pane name="CC" cwd="/home/valdev/personal/puravida-software/lmsf-backlog-lab" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+            pane name="SHELL" cwd="/home/valdev/personal/puravida-software/lmsf-backlog-lab" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+        }
+        pane name="EDITOR" cwd="/home/valdev/personal/puravida-software/lmsf-backlog-lab" {
+            command "fish"
+            args "-i" "-C" "distrobox enter dev"
+        }
+    }
+
+    tab name="Cutroom" split_direction="vertical" {
+        pane split_direction="horizontal" {
+            pane name="CC" cwd="/home/valdev/personal/puravida-software/cutroom" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+            pane name="SHELL" cwd="/home/valdev/personal/puravida-software/cutroom" {
+                command "fish"
+                args "-i" "-C" "distrobox enter dev"
+            }
+        }
+        pane name="EDITOR" cwd="/home/valdev/personal/puravida-software/cutroom" {
+            command "fish"
+            args "-i" "-C" "distrobox enter dev"
+        }
+    }
+    /*
     tab name="Rihla" split_direction="vertical" {
         pane split_direction="horizontal" {
             pane name="CC" cwd="/home/valdev/personal/shipofthedesert/rihla" {
@@ -188,7 +224,6 @@ layout {
         }
     }
 
-    /*
     tab name="Nopal" split_direction="vertical" {
         pane split_direction="horizontal" {
             pane name="CC" cwd="/home/valdev/personal/shipofthedesert/nopal" {

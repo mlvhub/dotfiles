@@ -146,6 +146,9 @@ require("lazy").setup({
 					"ocaml",
 					"ocaml_interface",
 					"scala",
+					"go",
+					"gomod",
+					"gosum",
 					"javascript",
 					"typescript",
 					"tsx",
@@ -182,7 +185,7 @@ require("lazy").setup({
 		"williamboman/mason-lspconfig.nvim",
 		dependencies = { "williamboman/mason.nvim", "neovim/nvim-lspconfig" },
 		opts = {
-			ensure_installed = { "ts_ls", "html", "cssls" },
+			ensure_installed = { "ts_ls", "html", "cssls", "gopls" },
 			automatic_enable = false, -- we call vim.lsp.enable ourselves below
 		},
 	},
@@ -196,6 +199,7 @@ require("lazy").setup({
 				ts_ls = {},
 				html = {},
 				cssls = {},
+				gopls = {},
 				ocamllsp = { settings = { codelens = { enable = true } } },
 				marksman = {},
 			}
@@ -395,6 +399,7 @@ require("lazy").setup({
 				css = { "prettier" },
 				json = { "prettier" },
 				lua = { "stylua" },
+				go = { "gofmt" },
 			},
 			format_on_save = function(bufnr)
 				if vim.bo[bufnr].filetype == "scala" then
