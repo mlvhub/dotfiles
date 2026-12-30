@@ -33,3 +33,5 @@ IgnoreThis*
 package-course-release.sh
 
 **/.claude/settings.local.json
+
+.worktrees/
