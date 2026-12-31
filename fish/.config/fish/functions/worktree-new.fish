@@ -1,4 +1,4 @@
-function worktree-new --argument-names name --description 'create .worktrees/<name> from main, on a branch of the same name'
+function worktree-new --argument-names name --description 'create .worktrees/<name> from origin/main, on a branch of the same name'
     if test (count $argv) -ne 1; or not string match -qr '^[a-z0-9][a-z0-9-]*$' -- $name
         echo 'Usage: worktree-new <name>   (lowercase letters, digits and dashes)' >&2
         return 1
@@ -15,15 +15,22 @@ function worktree-new --argument-names name --description 'create .worktrees/<na
         return 1
     end
 
-    # Warnings only: the worktree starts from what is committed on local main.
-    if git -C $main fetch --quiet origin
-        set -l behind (git -C $main rev-list --count main..origin/main)
-        test "$behind" -gt 0; and echo "Note: main is $behind commit(s) behind origin/main."
+    # Start from origin/main as it is now, or from local main if there is no remote.
+    set -l start main
+    if git -C $main remote get-url origin >/dev/null 2>&1
+        if not git -C $main fetch --quiet origin
+            echo 'Error: git fetch origin failed, so origin/main may be old. Nothing was created.' >&2
+            return 1
+        end
+        set start origin/main
+        set -l ahead (git -C $main rev-list --count origin/main..main)
+        test "$ahead" -gt 0; and echo "Note: local main has $ahead commit(s) that are not on origin/main. The worktree does not have them."
     end
     set -l planning (git -C $main status --short -- planning)
     test -n "$planning"; and echo 'Note: planning/ has uncommitted changes, which the worktree will not have.'
 
-    git -C $main worktree add $dir -b $name main
+    # --no-track: the branch must not have origin/main as its upstream.
+    git -C $main worktree add --no-track $dir -b $name $start
     or return 1
 
     # Files git ignores that this project needs, one path per line.
