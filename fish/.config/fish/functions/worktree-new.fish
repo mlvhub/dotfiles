@@ -1,4 +1,4 @@
-function worktree-new --argument-names name --description 'create .worktrees/<name> from origin/main, on a branch of the same name'
+function worktree-new --argument-names name --description 'create .worktrees/<name> from the newer of main and origin/main, on a branch of the same name'
     if test (count $argv) -ne 1; or not string match -qr '^[a-z0-9][a-z0-9-]*$' -- $name
         echo 'Usage: worktree-new <name>   (lowercase letters, digits and dashes)' >&2
         return 1
@@ -15,16 +15,37 @@ function worktree-new --argument-names name --description 'create .worktrees/<na
         return 1
     end
 
-    # Start from origin/main as it is now, or from local main if there is no remote.
+    # Start from whichever of origin/main and local main has everything the other has.
     set -l start main
+    set -l why 'there is no remote called origin.'
     if git -C $main remote get-url origin >/dev/null 2>&1
         if not git -C $main fetch --quiet origin
             echo 'Error: git fetch origin failed, so origin/main may be old. Nothing was created.' >&2
             return 1
         end
-        set start origin/main
-        set -l ahead (git -C $main rev-list --count origin/main..main)
-        test "$ahead" -gt 0; and echo "Note: local main has $ahead commit(s) that are not on origin/main. The worktree does not have them."
+        set -l counts (git -C $main rev-list --left-right --count refs/heads/main...refs/remotes/origin/main | string split \t)
+        if test (count $counts) -ne 2
+            echo 'Error: could not compare local main with origin/main. Nothing was created.' >&2
+            return 1
+        end
+        set -l ahead $counts[1]
+        set -l behind $counts[2]
+        if test $ahead -gt 0 -a $behind -gt 0
+            echo "Error: local main and origin/main have diverged: $ahead commit(s) only on local main, $behind only on origin/main. Nothing was created." >&2
+            echo "To join them: git -C $main merge origin/main" >&2
+            return 1
+        else if test $ahead -gt 0
+            set why "it has $ahead commit(s) that are not on origin/main. If this project merges on GitHub, push main before opening the pull request, or they will be part of it."
+        else
+            set start origin/main
+            set why 'local main has the same commits.'
+            test $behind -gt 0; and set why "it has $behind commit(s) that local main does not have."
+        end
+    end
+    if test $start = main
+        echo "Note: starting from local main: $why"
+    else
+        echo "Note: starting from origin/main: $why"
     end
     set -l planning (git -C $main status --short -- planning)
     test -n "$planning"; and echo 'Note: planning/ has uncommitted changes, which the worktree will not have.'

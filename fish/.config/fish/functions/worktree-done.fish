@@ -29,12 +29,24 @@ function worktree-done --argument-names name --description 'after the merge: del
         return 1
     end
 
-    # The merged PR must hold exactly the commit this branch is on.
-    set -l merged (env -C $main GH_HOST=github.com gh pr list --head $branch --state merged --json headRefOid --jq '.[].headRefOid')
-    or return 1
-    if not contains -- (git -C $dir rev-parse HEAD) $merged
-        echo "Error: no merged PR has the last commit of $branch." >&2
+    if test "$branch" = main
+        echo 'Error: the worktree is on main, which is never deleted.' >&2
         return 1
+    end
+
+    # Merged into local main, or else a merged PR that holds exactly the commit this branch is on.
+    set -l head (git -C $dir rev-parse HEAD)
+    or return 1
+    if not git -C $main merge-base --is-ancestor $head refs/heads/main 2>/dev/null
+        set -l merged (env -C $main GH_HOST=github.com gh pr list --head $branch --state merged --json headRefOid --jq '.[].headRefOid')
+        if test $status -ne 0
+            echo "Error: the last commit of $branch is not in local main, and gh could not look for a merged PR." >&2
+            return 1
+        end
+        if not contains -- $head $merged
+            echo "Error: the last commit of $branch is not in local main, and no merged PR has it." >&2
+            return 1
+        end
     end
 
     echo "Deletes $dir (with its tasks/ and quality_reports/) and the branch $branch."
